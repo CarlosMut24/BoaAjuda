@@ -1,0 +1,22 @@
+const { Pool } = require("pg");
+
+let pool;
+
+if (process.env.DATABASE_URL) {
+    // produção (Render)
+    pool = new Pool({
+        connectionString: process.env.DATABASE_URL,
+        ssl: { rejectUnauthorized: false }
+    });
+} else {
+    // local
+    pool = new Pool({
+        host: process.env.DB_HOST,
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        database: process.env.DB_NAME,
+        port: 5432
+    });
+}
+
+module.exports = pool;
